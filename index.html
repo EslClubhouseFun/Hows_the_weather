@@ -21,13 +21,35 @@ img{-webkit-user-drag:none}
 .watch-btn .wb{width:116px;height:116px;border-radius:50%;background:#E8453C;border:6px solid #fff;box-shadow:0 0 0 5px var(--navy),0 8px 0 5px rgba(19,35,74,.25);display:flex;align-items:center;justify-content:center;animation:wbp 1.6s ease-in-out infinite}
 .watch-btn svg{width:56px;height:56px;margin-left:8px}
 @keyframes wbp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.wv-head{position:absolute;left:380px;top:36px;font-weight:700;font-size:64px;color:var(--navy);text-shadow:0 3px 0 #fff}
-.wv-tabs{position:absolute;right:120px;top:30px;display:flex;gap:12px;background:#fff;border:6px solid var(--navy);border-radius:56px;padding:8px;box-shadow:0 8px 0 rgba(19,35,74,.18)}
-.wv-tab{height:80px;padding:0 30px;border-radius:42px;font-weight:700;font-size:40px;color:var(--muted)}
-.wv-tab.on{background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--pink-dark)}
-.wv-frame{position:absolute;left:380px;top:150px;width:960px;height:540px;border:8px solid var(--navy);border-radius:28px;overflow:hidden;background:#13234A;box-shadow:0 12px 0 rgba(19,35,74,.25)}
-.wv-frame iframe{width:100%;height:100%;border:0;display:block}
-.wv-off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:40px;text-align:center;padding:40px}
+.w-frame{position:absolute;left:224px;top:208px;width:1152px;height:648px;border:8px solid var(--navy);border-radius:40px;overflow:hidden;background:#13234A;box-shadow:0 12px 0 rgba(19,35,74,.2)}
+.w-frame iframe,#ytPlayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+.w-title{position:absolute;left:362px;top:40px;display:flex;align-items:center;gap:18px;height:110px;padding:0 44px 0 16px;background:#fff;border:7px solid var(--navy);border-radius:60px;font-weight:700;font-size:62px;line-height:1;white-space:nowrap;box-shadow:0 8px 0 rgba(19,35,74,.18)}
+.w-title .p{color:var(--pink)}
+.w-tag{height:74px;padding:0 26px 6px;border-radius:40px;color:#fff;font-size:42px;display:flex;align-items:center}
+.w-skip{position:absolute;right:50px;top:56px;height:84px;padding:0 34px 0 38px;border-radius:50px;background:#fff;border:6px solid var(--navy);font-weight:700;font-size:34px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 0 rgba(19,35,74,.25)}
+.w-skip svg{width:30px;height:30px}
+.w-skip:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(19,35,74,.25)}
+.w-end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:44px;background:linear-gradient(#8ED3F6 0%,#B5E3FA 55%,#D6F1FD 100%)}
+.w-end.on{display:flex}
+.w-end h2{margin:0;font-weight:700;font-size:92px;line-height:1;color:var(--navy)}
+.w-end h2 .p{color:var(--pink)}
+.w-end p{margin:-18px 0 0;font-family:"Nunito",sans-serif;font-weight:800;font-size:36px;color:#51607F;text-align:center}
+.w-btns{display:flex;gap:48px}
+.w-btn{height:132px;padding:0 54px 0 44px;border-radius:80px;color:#fff;border:7px solid #fff;font-weight:700;font-size:58px;display:flex;align-items:center;gap:18px;white-space:nowrap}
+.w-btn svg{width:56px;height:56px}
+.w-btn.again{background:#4CC25A;box-shadow:0 9px 0 #2F9A3D,0 14px 26px rgba(19,35,74,.22)}
+.w-btn.go{background:var(--pink);box-shadow:0 9px 0 var(--pink-dark),0 14px 26px rgba(19,35,74,.22);animation:wbreathe 2.4s ease-in-out infinite}
+@keyframes wbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.w-btn:active{transform:translateY(6px)}
+.w-end.offline .again{display:none}
+.w-btn.yt{display:none;background:#E5322D;box-shadow:0 9px 0 #A81E1A,0 14px 26px rgba(19,35,74,.22)}
+.w-end.offline.local .yt{display:flex}
+.w-end.local .w-btns{gap:34px}
+.w-end.local .w-btn{height:118px;padding:0 42px 0 34px;font-size:48px}
+.w-end.local .w-btn svg{width:50px;height:50px}
+.w-parts{position:absolute;left:34px;top:300px;width:160px;display:flex;flex-direction:column;gap:30px}
+.w-part{height:86px;border-radius:46px;color:#fff;font-weight:700;font-size:40px;border:6px solid #fff;opacity:.5;transition:transform .15s,opacity .15s}
+.w-part.cur{opacity:1;transform:scale(1.08)}
 .screen{position:absolute;inset:0;display:none}.screen.on{display:block}
 .round-btn{position:absolute;width:92px;height:92px;border-radius:50%;background:#fff;border:6px solid var(--navy);display:flex;align-items:center;justify-content:center;
   box-shadow:0 6px 0 rgba(19,35,74,.25);z-index:5}
@@ -172,13 +194,24 @@ img{-webkit-user-drag:none}
     <button class="big-btn" id="startBtn" style="left:820px;top:650px"><svg><use href="#i-play"/></svg>Start</button>
   </section>
 
-  <!-- WATCH FIRST -->
-  <section class="screen" id="watch">
-    <div class="wv-head">Watch first!</div>
-    <div class="wv-tabs"><button class="wv-tab on" data-v="p1">Part 1</button><button class="wv-tab" data-v="p2">Part 2</button></div>
-    <img class="lmc" data-pose="point" id="wvLmc" style="left:0px;top:450px;height:400px" alt="">
-    <div class="wv-frame" id="wvFrame"><div class="wv-off">Connect to the internet to watch the video.</div></div>
-    <button class="big-btn" id="wvPlay" style="left:900px;top:730px"><svg><use href="#i-play"/></svg>Let's play!</button>
+  <!-- WATCH FIRST (same setup as the phonics games) -->
+  <section class="screen" id="watch" aria-label="Watch the video">
+    <div class="w-title"><span class="w-tag" id="wTag">Part 1</span>Watch <span class="p">first!</span></div>
+    <button class="w-skip" id="wSkipBtn" aria-label="Skip the video and play the game">Play the game
+      <svg viewBox="0 0 30 30"><path d="M10 5 L21 15 L10 25" fill="none" stroke="#13234A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="w-parts" id="wParts"></div>
+    <div class="w-frame">
+      <div id="ytPlayer"></div>
+      <div class="w-end" id="wEnd">
+        <h2 id="wEndTitle">Great <span class="p">job!</span></h2>
+        <p id="wEndMsg">What do you want to do next?</p>
+        <div class="w-btns">
+          <button class="w-btn again" id="wAgainBtn"><svg viewBox="0 0 48 48"><path d="M40 24 A16 16 0 1 1 33 10.8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M26 4 L38 9 L31 20Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg> Watch again</button>
+          <button class="w-btn yt" id="wYtBtn"><svg viewBox="0 0 40 40"><rect x="2" y="7" width="36" height="26" rx="8" fill="#fff"/><path d="M16 13 L27 20 L16 27Z" fill="#E5322D"/></svg> Watch on YouTube</button>
+          <button class="w-btn go" id="wGoBtn"><svg viewBox="0 0 40 40"><path d="M10 5 L35 20 L10 35Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg> Play the game</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- HOME -->
@@ -362,14 +395,35 @@ function drawRow(){
 }
 each(".set",function(b){b.addEventListener("click",function(){sfx.click();curSet=b.getAttribute("data-set");try{localStorage.setItem("weather2_set",curSet)}catch(e){}drawRow()})});
 drawRow();
-var VIDS={p1:"6Bs9xRT22zM",p2:"GvOf2sFaZWY"},curVid="p1";
-function loadVid(v){curVid=v;each(".wv-tab",function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)});
-  $("wvFrame").innerHTML='<div class="wv-off">Connect to the internet to watch the video.</div><iframe src="https://www.youtube-nocookie.com/embed/'+VIDS[v]+'?rel=0&modestbranding=1&playsinline=1" title="How\'s the Weather? '+(v==="p1"?"Part 1":"Part 2")+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" style="position:relative"></iframe>';
-  gcEvt("Weather - video "+(v==="p1"?"Part 1":"Part 2"))}
-function openWatch(){stopAudio();show("watch");loadVid(curSet==="p2"?"p2":"p1")}
-function closeWatch(){$("wvFrame").innerHTML="";show("home");playSong()}
-each(".wv-tab",function(b){b.addEventListener("click",function(){sfx.click();loadVid(b.getAttribute("data-v"))})});
-$("wvPlay").addEventListener("click",function(){sfx.click();closeWatch()});
+/* ---------- WATCH FIRST: same setup as the phonics games ---------- */
+// each part's YouTube video + the second its "What's next?" picture starts
+var PART_VIDEOS=[{id:"6Bs9xRT22zM",end:110.6,col:["#E8457A","#C22E60"]},{id:"GvOf2sFaZWY",end:90.2,col:["#3B8EEA","#1F6FC4"]}];
+var wPart=0,ytPlayer=null,ytReady=false,ytFailed=false,wTimer=null,wLocal=location.protocol==="file:";
+function curVid(){return PART_VIDEOS[wPart]}
+function wEnd(on,offline){var e=$("wEnd");e.classList.toggle("on",!!on);e.classList.toggle("offline",!!offline);e.classList.toggle("local",!!offline&&wLocal);
+  if(offline&&wLocal){$("wEndTitle").innerHTML='Let\u2019s <span class="p">watch!</span>';$("wEndMsg").textContent="Watch the video on YouTube, then come back to play!"}
+  else if(offline){$("wEndTitle").innerHTML='Let\u2019s <span class="p">play!</span>';$("wEndMsg").textContent="The video needs the internet. You can still play the game."}
+  else{$("wEndTitle").innerHTML='Great <span class="p">job!</span>';$("wEndMsg").textContent="What do you want to do next?"}}
+function wStopWatch(){if(wTimer){clearInterval(wTimer);wTimer=null}}
+function wStartWatch(){wStopWatch();wTimer=setInterval(function(){try{var v=curVid();if(v&&ytPlayer.getCurrentTime()>=v.end){wStopWatch();ytPlayer.pauseVideo();wEnd(true)}}catch(e){}},250)}
+function wPause(){wStopWatch();try{if(ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo()}catch(e){}}
+function wOffline(){if(!ytReady){ytFailed=true;if($("watch").classList.contains("on"))wEnd(true,true)}}
+function renderWatch(){var c=curVid().col,tag=$("wTag");tag.textContent="Part "+(wPart+1);tag.style.background=c[0];tag.style.boxShadow="0 5px 0 "+c[1];
+  $("wParts").innerHTML=PART_VIDEOS.map(function(v,p){return '<button class="w-part'+(p===wPart?' cur':'')+'" data-p="'+p+'" style="background:'+v.col[0]+';box-shadow:0 6px 0 '+v.col[1]+'" aria-label="Watch part '+(p+1)+'">Part '+(p+1)+'</button>'}).join("");
+  each(".w-part",function(el){el.addEventListener("click",function(){unlockAudio();sfx.click();wPart=+el.getAttribute("data-p");renderWatch()})});
+  wStopWatch();if(ytFailed){wEnd(true,true);return}wEnd(false);
+  if(ytReady){try{ytPlayer.cueVideoById(curVid().id)}catch(e){}}}
+function openWatch(){stopAudio();clearTimers();wPart=curSet==="p2"?1:0;show("watch");renderWatch();gcEvt("Weather - video Part "+(wPart+1))}
+window.onYouTubeIframeAPIReady=function(){try{ytPlayer=new YT.Player("ytPlayer",{videoId:curVid().id,playerVars:{rel:0,playsinline:1,modestbranding:1},
+  events:{onReady:function(){ytReady=true;ytFailed=false;if($("watch").classList.contains("on"))renderWatch()},
+    onStateChange:function(ev){if(ev.data===YT.PlayerState.ENDED){wStopWatch();wEnd(true)}else if(ev.data===YT.PlayerState.PLAYING){wEnd(false);wStartWatch()}else wStopWatch()},
+    onError:function(){wStopWatch();wEnd(true,true)}}})}catch(e){wOffline()}};
+(function(){if(wLocal){ytFailed=true;return}var t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=wOffline;document.head.appendChild(t);setTimeout(wOffline,10000)})();
+function toGames(){wPause();unlockAudio();sfx.click();show("home");playSong()}
+$("wGoBtn").addEventListener("click",toGames);
+$("wSkipBtn").addEventListener("click",toGames);
+$("wYtBtn").addEventListener("click",function(){unlockAudio();sfx.click();window.open("https://www.youtube.com/watch?v="+curVid().id,"_blank","noopener")});
+$("wAgainBtn").addEventListener("click",function(){wEnd(false);try{ytPlayer.seekTo(0,true);ytPlayer.playVideo()}catch(e){}});
 $("watchBtn").addEventListener("click",function(){sfx.click();openWatch()});
 $("startBtn").addEventListener("click",function(){unlockAudio();sfx.click();gcEvt("Weather - opened");openWatch()});
 function goHome(){stopAudio();clearTimers();show("home")}
